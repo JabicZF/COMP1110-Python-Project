@@ -100,10 +100,47 @@ def UnitConverter():
     Author: Tadiwanashe Dondo
     """
 
-def CarDetails():
+def Useful_Car_Details():
     """Function # 4: The Useful Car Details Calculator
     Author: Munashe
     """
+    print("Useful car Details Calculator")
+    print("1. Calculate Fuel Efficiency")
+    print("2. Calculate Distance")
+    print("3. Calculate Fuel REquired")
+
+    choice = int(input("Select an option (1-3):"))
+
+    if choice ==1:
+        distance = float(input("Enter distance travelled(km):")
+        fuel = float(input("Enter fuel used (L):"))
+
+        efficiency = distance/fuel
+
+        print("Fuel Efficiency:", efficiency, "km/L")
+    
+    elif choice == 2:
+        fuel = float(input("Enter available fuel (L):"))
+
+        distance = fuel * efficiency
+
+        print("You can drive:", distance, "km")
+
+    elif choice == 3:
+        distance = float(input("Enter trip distance (km):"))
+        efficiency = float(input("Enter fuel efficiency (km/L):"))
+
+        fuel = distance/efficiency
+
+        print("Fuel required:", fuel, "L")
+    
+    else:
+        
+        print("Invalid option. Please select 1,2, or 3.")
+
+Useful_Car_Details()
+
+     
 
 def CurrencyConverter():
     """Function # 5: The Currency Converter
