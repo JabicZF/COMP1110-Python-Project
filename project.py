@@ -307,6 +307,65 @@ def Paint():
     """Function # 6: The Paint (Area) Calculator
     Author: Munashe
     """
+    print("Paint Area Calculator")
+    print("1. Calculate area of a sinlg surface")
+    print("2. Calculate area of all walls")
+
+    choice = int(input("select an option (1 or 2): "))
+
+    if choice == 1:
+
+        length = float(input("Enter surface lenght (ft):"))
+        height = float(input("Enter surface height (ft):"))
+        coats = int(input("Enter number of coats: "))
+
+        area = lenght * height 
+        total_area = area * coats
+
+        print("Surface area:", area, "square feet")
+        print("Total paint area required:", total_area, "square feet")
+
+elif choice == 2:
+
+    lenght = float(input("Enter room length (ft):"))
+    width = float(input("Enter room width (ft):"))
+    height = float(input("Enter room height (ft):"))
+
+
+    coats = int(input("Enter number of paint coats:"))
+
+    # Calculate the area of all four walls 
+   
+    wall_area = (2 * lenght * height) + (2 * width * height)
+
+    # Calculate area oa all four walls 
+
+    cutouts =- int(input("How many windows, doors, or cutouts? "))
+
+    excluded_area = 0
+
+    for i in range(cotouts):
+        cutout_length = float(input("Enter cutout length (ft): "))
+        cutout_height = float(input("Enter cutout height (ft): "))
+
+        excluded_area += cutout_length * cutout_height 
+
+    # Subtract cutouts from total wall area
+    
+    paintable_area = wall_area - excluded_area
+
+    # Multiply by number of coats 
+
+    total_area = paintable_area * coats
+
+    print("Total wall area:", wall_area, "square feet")
+    print("Area not being painted:", excluded_area, "square feet")
+    print("Paintable area:", paintable_area, "square feet")
+
+else:
+
+    print("Invalid selection. Please select 1 or 2. ")
+
 
 def Discount():
     """Function # 7: The Discount Calculator
