@@ -49,11 +49,11 @@ def main():
             case 'S':
                 print("Useful Car Details Calculator Selected")
                 Log(1,"Menu","{inputcode}, CDC")
-                CarDetails
+                CarDetails()
             case '3':
                 print("Useful Car Details Calculator Selected")
                 Log(1,"Menu","{inputcode}, CDC")
-                CarDetails
+                CarDetails()
             case 'C':
                 print("Currency Converter Selected")
                 Log(1,"Menu","{inputcode}, CC")
@@ -100,7 +100,7 @@ def UnitConverter():
     Author: Tadiwanashe Dondo
     """
 
-def Useful_Car_Details():
+def CarDetails():
     """Function # 4: The Useful Car Details Calculator
     Author: Munashe
     """
@@ -112,7 +112,9 @@ def Useful_Car_Details():
     choice = int(input("Select an option (1-3):"))
 
     if choice ==1:
+        
         distance = float(input("Enter distance travelled(km):")
+        
         fuel = float(input("Enter fuel used (L):"))
 
         efficiency = distance/fuel
@@ -120,6 +122,7 @@ def Useful_Car_Details():
         print("Fuel Efficiency:", efficiency, "km/L")
     
     elif choice == 2:
+       
         fuel = float(input("Enter available fuel (L):"))
 
         distance = fuel * efficiency
@@ -127,7 +130,9 @@ def Useful_Car_Details():
         print("You can drive:", distance, "km")
 
     elif choice == 3:
+        
         distance = float(input("Enter trip distance (km):"))
+        
         efficiency = float(input("Enter fuel efficiency (km/L):"))
 
         fuel = distance/efficiency
@@ -138,7 +143,7 @@ def Useful_Car_Details():
         
         print("Invalid option. Please select 1,2, or 3.")
 
-Useful_Car_Details()
+CarDetails()
 
      
 
