@@ -113,7 +113,7 @@ def CarDetails():
 
     if choice ==1:
         
-        distance = float(input("Enter distance travelled(km):")
+        distance = float(input("Enter distance travelled(km):"))
         
         fuel = float(input("Enter fuel used (L):"))
 
@@ -371,6 +371,7 @@ def Discount():
     """Function # 7: The Discount Calculator
     Author: Munashe
     """
+    prin
 
 def ElectricityCost():
     """Function # 8: The Electricity Cost Calculator
