@@ -371,7 +371,16 @@ def Discount():
     """Function # 7: The Discount Calculator
     Author: Munashe
     """
-    prin
+   
+    item = (input("Enter the purchased item:"))
+    item_price = (input("Enter price of the item":))
+    discount = (input( "Enter discount percentage:"))
+
+    # calculate the discount on the item and the discounted price
+    
+
+
+
 
 def ElectricityCost():
     """Function # 8: The Electricity Cost Calculator
