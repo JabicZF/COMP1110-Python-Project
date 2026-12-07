@@ -105,48 +105,29 @@ def CarDetails():
     Author: Munashe
     """
     print("Useful car Details Calculator")
-    print("1. Calculate Fuel Efficiency")
-    print("2. Calculate Distance")
-    print("3. Calculate Fuel REquired")
-
-    choice = int(input("Select an option (1-3):"))
-
-    if choice ==1:
-        
-        distance = float(input("Enter distance travelled(km):"))
-        
-        fuel = float(input("Enter fuel used (L):"))
-
-        efficiency = distance/fuel
-
-        print("Fuel Efficiency:", efficiency, "km/L")
     
-    elif choice == 2:
-       
-        fuel = float(input("Enter available fuel (L):"))
 
-        distance = fuel * efficiency
+    # Enter information 
+    Destination =input("Enter destination")
+    Distance = float(input("Enter the distance:"))
+    liters = float(input("Enter liters of fuel:"))
+    fuel_price = float(input("Enter the fuel price per liter:$"))
 
-        print("You can drive:", distance, "km")
+    # Calculate costs and efficiency 
+    kilometers_per_liter = Distance/ liters 
+    miles_per_galon = kilometers_per_liter* 2.3521
+    fuel_cost = liters* fuel_price 
 
-    elif choice == 3:
-        
-        distance = float(input("Enter trip distance (km):"))
-        
-        efficiency = float(input("Enter fuel efficiency (km/L):"))
+    print("\n---Fuel Efficiency & Cost--")
+    print(f"Journey to:{Destination}")
+    print(f"Distance travelled:{Distance:.2f}km")
+    print(f"Fuel used:{liters:.2f}liters")
+    print(f"Fuel efficiency:{kilometers_per_liter:.2f}kml")
+    print(f"Fuel efficiency in mpg:{miles_per_galon:.2f}mpg")
+    print(f"Total fuel cost:${fuel_cost}")
 
-        fuel = distance/efficiency
 
-        print("Fuel required:", fuel, "L")
     
-    else:
-        
-        print("Invalid option. Please select 1,2, or 3.")
-
-CarDetails()
-
-     
-
 def CurrencyConverter():
     """Function # 5: The Currency Converter
     Author: Jacob Feser
@@ -308,63 +289,10 @@ def Paint():
     Author: Munashe
     """
     print("Paint Area Calculator")
-    print("1. Calculate area of a sinlg surface")
+    print("1. Calculate area of a single surface")
     print("2. Calculate area of all walls")
 
-    choice = int(input("select an option (1 or 2): "))
-
-    if choice == 1:
-
-        length = float(input("Enter surface lenght (ft):"))
-        height = float(input("Enter surface height (ft):"))
-        coats = int(input("Enter number of coats: "))
-
-        area = lenght * height 
-        total_area = area * coats
-
-        print("Surface area:", area, "square feet")
-        print("Total paint area required:", total_area, "square feet")
-
-elif choice == 2:
-
-    lenght = float(input("Enter room length (ft):"))
-    width = float(input("Enter room width (ft):"))
-    height = float(input("Enter room height (ft):"))
-
-
-    coats = int(input("Enter number of paint coats:"))
-
-    # Calculate the area of all four walls 
-   
-    wall_area = (2 * lenght * height) + (2 * width * height)
-
-    # Calculate area oa all four walls 
-
-    cutouts =- int(input("How many windows, doors, or cutouts? "))
-
-    excluded_area = 0
-
-    for i in range(cotouts):
-        cutout_length = float(input("Enter cutout length (ft): "))
-        cutout_height = float(input("Enter cutout height (ft): "))
-
-        excluded_area += cutout_length * cutout_height 
-
-    # Subtract cutouts from total wall area
     
-    paintable_area = wall_area - excluded_area
-
-    # Multiply by number of coats 
-
-    total_area = paintable_area * coats
-
-    print("Total wall area:", wall_area, "square feet")
-    print("Area not being painted:", excluded_area, "square feet")
-    print("Paintable area:", paintable_area, "square feet")
-
-else:
-
-    print("Invalid selection. Please select 1 or 2. ")
 
 
 def Discount():
