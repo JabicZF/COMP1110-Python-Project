@@ -125,10 +125,6 @@ def CarDetails():
     print(f"Fuel efficiency:{kilometers_per_liter:.2f}kml")
     print(f"Fuel efficiency in mpg:{miles_per_galon:.2f}mpg")
     print(f"Total fuel cost:${fuel_cost}")
-
-
-CarDetails()
-
     
 def CurrencyConverter():
     """Function # 5: The Currency Converter
@@ -321,12 +317,7 @@ def Paint():
         print(f"Total cost of paint the room:${cost:.2f}")
     
     else:
-        print("Invalid choice try again")
-       
-
-Paint()
-
-    
+        print("Invalid choice try again")   
 
 def Discount():
     """Function # 7: The Discount Calculator
