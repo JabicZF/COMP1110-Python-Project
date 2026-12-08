@@ -104,7 +104,7 @@ def CarDetails():
     """Function # 4: The Useful Car Details Calculator
     Author: Munashe
     """
-    print("Useful car Details Calculator")
+    print("\n/////Useful car Details Calculator/////\n")
     
 
     # Enter information 
@@ -126,6 +126,7 @@ def CarDetails():
     print(f"Fuel efficiency in mpg:{miles_per_galon:.2f}mpg")
     print(f"Total fuel cost:${fuel_cost}")
 
+CarDetails()
 
     
 def CurrencyConverter():
@@ -288,9 +289,37 @@ def Paint():
     """Function # 6: The Paint (Area) Calculator
     Author: Munashe
     """
-    print("Paint Area Calculator")
+    print("\n/////Paint Area Calculator/////\n")
     print("1. Calculate area of a single surface")
     print("2. Calculate area of all walls")
+
+    choice = int(input("Enter your choice:"))
+    
+    if choice == 1:
+        height = float(input("Enter height:"))
+        width = float(input("Enter width:"))
+        cost_per_metresquare = float(input("Enter cost of paint per metre square:"))
+        area = height * width
+        Total_cost = area * cost_per_metresquare
+        print(f"paintable surface area:{area:.2f}m**2")
+        print(f"Total_cost:${Total_cost:.2f}")
+        
+    elif choice ==2:
+        height = float(input("Enter heigth:"))
+        width = float(input("Enter width:"))
+        length = float(input("Enter Length:"))
+        cost_per_metresquare = float(input("Enter cost of paint per metre square:"))
+        area = (2 * length * height) + (2 * width * height)
+        cutout_length = float(input("Enter cutout length:"))
+        cutout_width = float(input("Enter cutout width:"))
+        window_area = cutout_length * cutout_width
+        paintable_area = area - window_area
+        cost = cost_per_metresquare * paintable_area
+        print(f"Total area of room:{area:.2f}m**2")
+        print(f"Total paintable area:{paintable_area:.2f}m**2")
+        print(f"Total cost of paint the room:${cost:.2f}")
+        
+Paint()
 
     
 
