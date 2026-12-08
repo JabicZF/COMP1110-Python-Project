@@ -95,11 +95,178 @@ def LoanInterest():
     Author: Tadiwanashe Dondo
     """
     print(1)
+    # LOAN INTEREST CALCULATOR
+# Created by: Tadiwanashe Dondo
+
+
+def loan_calculator():
+
+    print("\n===== LOAN INTEREST CALCULATOR =====")
+
+    # Ask the user for loan details
+    loan_amount = float(input("Enter loan amount ($): "))
+    interest_rate = float(input("Enter annual interest rate (%): "))
+    monthly_payment = float(input("Enter monthly payment ($): "))
+
+    # Check if inputs are valid
+    if loan_amount <= 0 or interest_rate < 0 or monthly_payment <= 0:
+        print("Invalid input. Please enter valid values.")
+        return
+
+    # Convert annual interest rate to monthly rate
+    monthly_rate = interest_rate / 100 / 12
+
+    balance = loan_amount
+    total_interest = 0
+    months = 0
+
+    # Check if payment is enough
+    if monthly_payment <= loan_amount * monthly_rate:
+        print("Monthly payment is too small to repay the loan.")
+        return
+
+    # Calculate loan repayments
+    print("\n===== REPAYMENT DETAILS =====")
+
+    while balance > 0.01:
+
+        interest = balance * monthly_rate
+        total_interest += interest
+
+        payment = min(monthly_payment, balance + interest)
+
+        balance = balance + interest - payment
+        months += 1
+
+        print(f"Month {months}: Remaining balance = ${balance:.2f}")
+
+    # Calculate total repayment
+    total_paid = loan_amount + total_interest
+
+    years = months // 12
+    remaining_months = months % 12
+
+    # Display final results
+    print("\n===== LOAN SUMMARY =====")
+    print(f"Original Loan: ${loan_amount:.2f}")
+    print(f"Interest Rate: {interest_rate:.2f}%")
+    print(f"Monthly Payment: ${monthly_payment:.2f}")
+    print(f"Total Interest: ${total_interest:.2f}")
+    print(f"Total Repayment: ${total_paid:.2f}")
+    print(f"Time to Repay: {years} years and {remaining_months} months")
+
+
+def investment_calculator():
+
+    print("\n===== INVESTMENT CALCULATOR =====")
+
+    # Ask for investment details
+    amount = float(input("Enter investment amount ($): "))
+    rate = float(input("Enter annual interest rate (%): "))
+    time = float(input("Enter investment period (years): "))
+
+    if amount <= 0 or rate < 0 or time < 0:
+        print("Invalid input. Please enter valid values.")
+        return
+
+    # Calculate compound interest
+    final_amount = amount * (1 + rate / 100) ** time
+
+    interest_earned = final_amount - amount
+
+    print("\n===== INVESTMENT SUMMARY =====")
+    print(f"Initial Investment: ${amount:.2f}")
+    print(f"Interest Earned: ${interest_earned:.2f}")
+    print(f"Final Amount: ${final_amount:.2f}")
+
+
+# Main menu
+while True:
+
+    print("\n===== FINANCIAL CALCULATOR =====")
+    print("1. Loan Interest Calculator")
+    print("2. Investment Calculator")
+    print("3. Exit")
+
+    choice = input("Choose an option: ")
+
+    if choice == "1":
+        loan_calculator()
+
+    elif choice == "2":
+        investment_calculator()
+
+    elif choice == "3":
+        print("Thank you for using the calculator!")
+        break
+
+    else:
+        print("Invalid choice. Try again.")
+
+    print(1)
+
 
 def UnitConverter():
     """Function # 3: The Unit Converter
     Author: Tadiwanashe Dondo
     """
+    def unit_converter():
+
+    print("\n== UNIT CONVERTER ==")
+    print("1. Km → M")
+    print("2. M → Km")
+    print("3. M → Ft")
+    print("4. Ft → M")
+    print("5. M → Cm")
+    print("6. Cm → M")
+    print("7. M → mm")
+    print("8. mm → M")
+
+    choice = input("\nChoose conversion: ")
+
+    if choice == "1":
+        km = float(input("Enter km: "))
+        print("M :", km * 1000)
+
+    elif choice == "2":
+        m = float(input("Enter meters: "))
+        print("K :", m / 1000)
+
+    elif choice == "3":
+        m = float(input("Enter meters: "))
+        print("Ft:", m * 3.28084)
+
+    elif choice == "4":
+        ft = float(input("Enter feet: "))
+        print("M:", ft * 0.304823)
+
+    elif choice == "5":
+        m = float(input("Enter meters: "))
+        print("Cm:", m * 100)
+
+    elif choice == "6":
+        cm = float(input("Enter centimeters: "))
+        print("M:", cm / 100)
+
+    elif choice == "7":
+        m = float(input("Enter meters: "))
+        print("mm:", m * 1000)
+
+    elif choice == "8":
+        mm = float(input("Enter millimeters: "))
+        print("M:", mm / 1000)
+
+    else:
+        print("try again my broo!")
+
+
+while True:
+    unit_converter()
+    again = input("\nConvert again? (yes/no): ")
+
+    if again.lower() != "yes":
+        print("Thank you visca barcelona visca catalunya !")
+        break
 
 def CarDetails():
     """Function # 4: The Useful Car Details Calculator
@@ -386,6 +553,55 @@ def ElectricityCost():
     """Function # 8: The Electricity Cost Calculator
     Author: Tadiwanashe Dondo
     """
+    def electricity_calculator():
+
+    print("\n= ELECTRICITY COST =")
+
+    usage = float(input("Enter electricity usage (kWh): "))
+    days = int(input("Enter number of days: "))
+
+    print("\nTWO-TIER RATE")
+    low = float(input("Put low rate: "))
+    high = float(input("Put high rate: "))
+    limit = float(input("Put usage limit: "))
+    base1 = float(input("Put daily base charge: "))
+
+    print("\nFLAT RATE")
+    flat = float(input("Access flat rate: "))
+    base2 = float(input("Access daily base charge: "))
+
+    if usage < 0 or days <= 0 or low < 0 or high < 0 or flat < 0 or limit < 0 or base1 < 0 or base2 < 0:
+        print("wrong input!")
+        return
+
+    # Calculate two-tier cost
+    if usage <= limit:
+        cost1 = usage * low
+    else:
+        cost1 = (limit * low) + ((usage - limit) * high)
+
+    cost1 = cost1 + (base1 * days)
+
+    # Calculate flat rate cost
+    cost2 = (usage * flat) + (base2 * days)
+
+    print("\n===== RESULTS =====")
+    print("Two-tier cost: $", round(cost1, 2))
+    print("Flat rate cost: $", round(cost2, 2))
+
+    if cost1 < cost2:
+        print("Two-tier rate is cheaper.")
+        print("You save: $", round(cost2 - cost1, 2))
+
+    elif cost2 < cost1:
+        print("Flat rate is cheaper.")
+        print("You save: $", round(cost1 - cost2, 2))
+
+    else:
+        print("Both rates cost the same.")
+
+
+electricity_calculator()
 
 def Log(fxnnum, fxnname, calldetails):
     """Function # 9: The Data Log Function
