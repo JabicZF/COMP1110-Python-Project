@@ -126,6 +126,7 @@ def CarDetails():
     print(f"Fuel efficiency in mpg:{miles_per_galon:.2f}mpg")
     print(f"Total fuel cost:${fuel_cost}")
 
+
 CarDetails()
 
     
@@ -318,23 +319,54 @@ def Paint():
         print(f"Total area of room:{area:.2f}m**2")
         print(f"Total paintable area:{paintable_area:.2f}m**2")
         print(f"Total cost of paint the room:${cost:.2f}")
-        
+    
+    else:
+        print("Invalid choice try again")
+       
+
 Paint()
 
     
-
 
 def Discount():
     """Function # 7: The Discount Calculator
     Author: Munashe
     """
-   
-    item = (input("Enter the purchased item:"))
-    item_price = (input("Enter price of the item":))
-    discount = (input( "Enter discount percentage:"))
+    print("\n/////Discount Calculator/////\n")
+    print("1. Calculate price with a 1 discount")
+    print("2. Calculate price with layered discounts")
 
-    # calculate the discount on the item and the discounted price
-    
+    choice = int(input("Enter your choice:"))
+
+    if choice == 1:
+        original_price = float(input("Enter original price:"))
+        discount_percent = float(input("Enter discount percent:"))
+        discount_amount = original_price * (discount_percent / 100)
+        final_price = original_price - discount_amount
+        print(f"Original price:${original_price:.2f}")
+        print(f"Discount amount:${discount_amount:.2f}")
+        print(f"Discounted price:${final_price:.2f}")
+
+    elif choice == 2:
+        original_price = float(input("Enter original price:"))
+        layers = int(input("Enter number of discounts:"))
+        final_price = original_price
+
+        for i in range(1, layers + 1):
+            discount_percent = float(input(f"Enter discount percent for discount {i}:"))
+            discount_amount = final_price * (discount_percent / 100)
+            final_price = final_price - discount_amount
+            print(f"Price after discount {i}:${final_price:.2f}")
+
+        total_savings = original_price - final_price
+        print(f"Original price:${original_price:.2f}")
+        print(f"Total savings:${total_savings:.2f}")
+        print(f"Final price after all discounts:${final_price:.2f}")
+
+    else:
+        print("Invalid choice")
+
+Discount()    
 
 
 
