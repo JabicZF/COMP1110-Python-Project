@@ -364,7 +364,7 @@ def Discount():
         print(f"Final price after all discounts:${final_price:.2f}")
 
     else:
-        print("Invalid choice")
+        print("Invalid choice try again")
 
 Discount()    
 
