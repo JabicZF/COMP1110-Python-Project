@@ -8,7 +8,8 @@ from rich import print
 import requests
 
 # Global Variables Checked / called by the Log Function
-times_called = 0
+longest_line = 0
+log_text = []
 
 
 def main():
@@ -16,75 +17,75 @@ def main():
     The Main method doubles as the Menu Function
     Author: Jacob Feser
     """
-    print("COMP 1110 Project Fall 2026\nJacob Feser, Tadiwanashe Dondo, Munashe Isaac Chapoka")
-    print("Select an Option (Type the Option Number to use that function):\n 1. [underline]L[/underline]oan Interest Calculator\n 2. [underline]U[/underline]nit Converter\n 3. u[underline]S[/underline]eful Car Details Calculator\n 4. [underline]C[/underline]urrency Converter\n 5. [underline]P[/underline]aint Area Calculator\n 6. [underline]D[/underline]iscount Calcuator\n 7. [underline]E[/underline]lectricity Cost Calcuator\n 0. e[underline]X[/underline]it")
     inputcode = "1"
     while True:
+        print("COMP 1110 Project Fall 2026\nJacob Feser, Tadiwanashe Dondo, Munashe Isaac Chapoka")
+        print("Select an Option (Type the Option Number to use that function):\n 1. [underline]L[/underline]oan Interest Calculator\n 2. [underline]U[/underline]nit Converter\n 3. u[underline]S[/underline]eful Car Details Calculator\n 4. [underline]C[/underline]urrency Converter\n 5. [underline]P[/underline]aint Area Calculator\n 6. [underline]D[/underline]iscount Calcuator\n 7. [underline]E[/underline]lectricity Cost Calcuator\n 0. e[underline]X[/underline]it")
         inputcode = input("Code: ").upper()
         match inputcode:
             case 'X':
                 print("Exiting Program, Thank you for using [bold]The Everyday Calculator[/bold]")
-                Log(1,"Menu","{inputcode}, Exit")
+                Log(1,"Menu",(inputcode+", Exit"))
                 break
             case '0':
                 print("Exiting Program, Thank you for using [bold]The Everyday Calculator[/bold]")
-                Log(1,"Menu","{inputcode}, Exit")
+                Log(1,"Menu",(inputcode+", Exit"))
                 break
             case 'L':
                 print("Loan Interest Calculator Selected")
-                Log(1,"Menu","{inputcode}, LIC")
+                Log(1,"Menu",(inputcode+", LIC"))
                 LoanInterest
             case '1':
                 print("Loan Interest Calculator Selected")
-                Log(1,"Menu","{inputcode}, LIC")
+                Log(1,"Menu",(inputcode+", LIC"))
                 LoanInterest
             case 'U':
                 print("Unit Converter Selected")
-                Log(1,"Menu","{inputcode}, UC")
+                Log(1,"Menu",(inputcode+", UC"))
                 UnitConverter
             case '2':
                 print("Unit Converter Selected")
-                Log(1,"Menu","{inputcode}, UC")
+                Log(1,"Menu",(inputcode+", UC"))
                 UnitConverter
             case 'S':
                 print("Useful Car Details Calculator Selected")
-                Log(1,"Menu","{inputcode}, CDC")
+                Log(1,"Menu",(inputcode+", CDC"))
                 CarDetails()
             case '3':
                 print("Useful Car Details Calculator Selected")
-                Log(1,"Menu","{inputcode}, CDC")
+                Log(1,"Menu",(inputcode+", CDC"))
                 CarDetails()
             case 'C':
                 print("Currency Converter Selected")
-                Log(1,"Menu","{inputcode}, CC")
+                Log(1,"Menu",(inputcode+", CC"))
                 CurrencyConverter()
             case '4':
                 print("Currency Converter Selected")
-                Log(1,"Menu","{inputcode}, CC")
+                Log(1,"Menu",(inputcode+", CC"))
                 CurrencyConverter()
             case 'P':
                 print("Paint Area Calculator Selected")
-                Log(1,"Menu","{inputcode}, PAC")
-                Paint
+                Log(1,"Menu",(inputcode+", PAC"))
+                Paint()
             case '5':
                 print("Paint Area Calculator Selected")
-                Log(1,"Menu","{inputcode}, PAC")
-                Paint
+                Log(1,"Menu",(inputcode+", PAC"))
+                Paint()
             case 'D':
                 print("Discount Calculator Selected")
-                Log(1,"Menu","{inputcode}, DC")
-                Discount
+                Log(1,"Menu",(inputcode+", DC"))
+                Discount()
             case '6':
                 print("Discount Calculator Selected")
-                Log(1,"Menu","{inputcode}, DC")
-                Discount
+                Log(1,"Menu",(inputcode+", DC"))
+                Discount()
             case 'E':
                 print("Electricity Cost Calculator Selected")
-                Log(1,"Menu","{inputcode}, ECC")
+                Log(1,"Menu",(inputcode+", ECC"))
                 ElectricityCost
             case '7':
                 print("Electricity Cost Calculator Selected")
-                Log(1,"Menu","{inputcode}, ECC")
+                Log(1,"Menu",(inputcode+", ECC"))
                 ElectricityCost
             
 
@@ -104,7 +105,7 @@ def CarDetails():
     """Function # 4: The Useful Car Details Calculator
     Author: Munashe
     """
-    print("\n/////Useful car Details Calculator/////\n")
+    print("\n///// Useful car Details Calculator /////\n")
     
 
     # Enter information 
@@ -125,6 +126,12 @@ def CarDetails():
     print(f"Fuel efficiency:{kilometers_per_liter:.2f}kml")
     print(f"Fuel efficiency in mpg:{miles_per_galon:.2f}mpg")
     print(f"Total fuel cost:${fuel_cost}")
+
+    car_func_output = f"Journey to: {Destination}, Travelled: {Distance:.2f}km, Fuel used: {liters:.2f}l, Fuel eff: {kilometers_per_liter:.2f}kml or {miles_per_galon:.2f}mpg, Total cost: ${fuel_cost:.2f}"
+    Log(4,"Car Details",car_func_output)
+
+    #Prevent from automatically rolling over to the next cycle of the menu.
+    input("Press any button to continue...")
     
 def CurrencyConverter():
     """Function # 5: The Currency Converter
@@ -161,6 +168,7 @@ def CurrencyConverter():
                     workingdic = (codessplitup[i])
                     print(f"ISO code for {workingdic["name"]} is {workingdic["code"]}\nAsset Type: {workingdic["type"]}\n")
                 print(f"To see this list again, type \"help\" again. Or, enter a source Currency Code.")
+                Log(5,"Curr Conv","HELP")
                 return(None,None)
             elif (inputone == "x"):
                 return(inputone,)
@@ -274,7 +282,9 @@ def CurrencyConverter():
 
         # CONVERT & PRINT
         targetamount = float(originamount * correctrate)
-        print(f"{insym} {originamount:.2f} ({currin.upper()}) = {outsym} {targetamount:.2f} ({currout.upper()})")
+        currency_converter_output = f"{insym} {originamount:.2f} ({currin.upper()}) = {outsym} {targetamount:.2f} ({currout.upper()})"
+        Log(5,"Curr Conv",currency_converter_output)
+        print(currency_converter_output)
 
         #Prevent from automatically rolling over to the next cycle of the menu.
         input("Press any button to continue...")
@@ -300,6 +310,8 @@ def Paint():
         Total_cost = area * cost_per_metresquare
         print(f"paintable surface area:{area:.2f}m**2")
         print(f"Total_cost:${Total_cost:.2f}")
+        paint_func_output = f"paintable surface area: {area:.2f}m**2, Total cost: ${Total_cost:.2f}"
+        Log(6,"Paint Area Calc - Single Wall",paint_func_output)
         
     elif choice ==2:
         height = float(input("Enter heigth:"))
@@ -315,9 +327,14 @@ def Paint():
         print(f"Total area of room:{area:.2f}m**2")
         print(f"Total paintable area:{paintable_area:.2f}m**2")
         print(f"Total cost of paint the room:${cost:.2f}")
+        paint_func_output = f"Total area of room: {area:.2f}m**2, Total paintable area: {paintable_area:.2f}m**2, Total cost of paint the room: ${cost:.2f}"
+        Log(6,"Paint Area Calc - Full Room",paint_func_output)
     
     else:
         print("Invalid choice try again")   
+
+    #Prevent from automatically rolling over to the next cycle of the menu.
+    input("Press any button to continue...")
 
 def Discount():
     """Function # 7: The Discount Calculator
@@ -337,6 +354,8 @@ def Discount():
         print(f"Original price:${original_price:.2f}")
         print(f"Discount amount:${discount_amount:.2f}")
         print(f"Discounted price:${final_price:.2f}")
+        discount_func_output = f"Original price: ${original_price:.2f}, Discount amount: ${discount_amount:.2f}, Discounted price: ${final_price:.2f}"
+        Log(7,"Discount Calc - Single Discount",discount_func_output)
 
     elif choice == 2:
         original_price = float(input("Enter original price:"))
@@ -353,9 +372,14 @@ def Discount():
         print(f"Original price:${original_price:.2f}")
         print(f"Total savings:${total_savings:.2f}")
         print(f"Final price after all discounts:${final_price:.2f}")
+        discount_func_output = f"Original price: ${original_price:.2f}, Total savings: ${total_savings:.2f}, Final price after all discounts: ${final_price:.2f}"
+        Log(7,"Discount Calc - Layered Discounts",discount_func_output)
 
     else:
         print("Invalid choice try again")
+
+    #Prevent from automatically rolling over to the next cycle of the menu.
+    input("Press any button to continue...")
 
 
 def ElectricityCost():
@@ -367,6 +391,33 @@ def Log(fxnnum, fxnname, calldetails):
     """Function # 9: The Data Log Function
     Author: Jacob Feser
     """
+    global longest_line
+    call_num = len(log_text)
+
+    # Normalise Variables
+    call_num_str = str(call_num)
+    fxnnum = str(fxnnum)
+    fxnname = str(fxnname)
+    calldetails = str(calldetails)
+
+    # Add Log Entry to end of list.
+    new_line = "Call "+call_num_str+": Function #"+fxnnum+" - \""+fxnname+"\": "+calldetails
+    log_text.append(new_line)
+
+    if int(len(new_line)) > longest_line:
+        longest_line = len(new_line)
     
 
 main()
+
+# Print Log output after program exited
+print("\n[bold]Usage Log Printout:[/bold]")
+
+# Print as many "-" dashes as the longest line, so the break is always the same length as the longest line
+x=0
+while x < longest_line:
+    print("-", end = '')
+    x = x+1
+print()
+for line in log_text:
+    print(line)
