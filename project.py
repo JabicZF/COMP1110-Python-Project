@@ -366,10 +366,6 @@ def Discount():
     else:
         print("Invalid choice try again")
 
-Discount()    
-
-
-
 
 def ElectricityCost():
     """Function # 8: The Electricity Cost Calculator
