@@ -26,90 +26,90 @@ answers = iter(["x","1","100000","6","1500","3","1","1","yes","2","1","yes","3",
 ispassed = False
 LogOutput = []
 
-def test_input(prompt=""):
+def sim_input(prompt=""):
     value = next(answers)
     return(value)
 
-builtins.input = test_input
+builtins.input = sim_input
 
-def func1test():
+def test_func1():
     funnum = 1
     print("Testing Function 1")
     project.main()
     #project.PrintLog()
-    ispassed = True
+    ispassed = None
     print("Test Passed")
     return(ispassed)
 
-def func2test():
+def test_func2():
     funnum = 2
     print("Testing Function 2")
     project.LoanInterest()
     #project.PrintLog()
-    ispassed = True
+    ispassed = None
     print("Test Passed")
     return(ispassed)
 
-def func3test():
+def test_func3():
     funnum = 3
     print("Testing Function 3")
     project.UnitConverter()
-    ispassed = True
+    ispassed = None
     print("Test Passed")
     return(ispassed)
 
-def func4test():
+def test_func4():
     funnum = 4
     print("Testing Function 4")
     project.CarDetails()
-    ispassed = True
+    ispassed = None
     print("Test Passed")
     return(ispassed)
 
-def func5test():
+def test_func5():
     funnum = 5
     print("Testing Function 5")
     project.CurrencyConverter()
-    ispassed = True
+    ispassed = None
     print("Test Passed")
     return(ispassed)
 
-def func6test():
+def test_func6():
     funnum = 6
     print("Testing Function 6")
     project.Paint()
     project.Paint()
-    ispassed = True
+    ispassed = None
     print("Test Passed")
     return(ispassed)
 
-def func7test():
+def test_func7():
     funnum = 7
     print("Testing Function 7")
     project.Discount()
     project.Discount()
-    ispassed = True
+    ispassed = None
     print("Test Passed")
     return(ispassed)
 
-def func8test():
+def test_func8():
     funnum = 8
     print("Testing Function 8")
     project.ElectricityCost()
-    ispassed = True
+    ispassed = None
     print("Test Passed")
     return(ispassed)
 
-def func9test():
+def test_func9():
     print("Testing Function 9")
     project.Log(8,"Log","Testing Function")
-    ispassed = True
+    ispassed = None
     print("Test Passed")
     return(ispassed)
 
 
 print("Do not enter inputs while functions are being checked")
-Passed = (func1test() and func2test() and func3test() and func4test() and func5test() and func6test() and func7test() and func8test() and func9test())
+Passed = (test_func1 and test_func2 and test_func3 and test_func4 and test_func5 and test_func6 and test_func7 and test_func8 and test_func9)
 if (Passed == True):
     project.PrintLog()
     print("\n[bold][bright_green]*** All Tests Passed, All Inputs function.*** [/bright_green][/bold]")
