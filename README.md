@@ -91,6 +91,9 @@ Log Function cannot be saved externally by user unless they do it manually.
 ### Munashe
 
 ### Tadiwanashe Dondo
+The calculators only support the specific units, interest calculations and electricity pricing options that have been programmed, meaning they cannot handle every possible situation.
+
+The programs depend on users entering correct information. Incorrect or unexpected inputs may cause errors or produce inaccurate results.
 
 ## Individual contributions
 Jacob Feser - Main() (Menu Function), CurrencyConverter(), and Log(fxnnum, fxnname, calldetails) (including Log Calls in other functions and the PrintLog() Function)
