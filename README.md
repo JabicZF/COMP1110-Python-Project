@@ -73,7 +73,7 @@ pip install -r requirements.txt
 python3 project.py
 
 ## How to run the tests
-run test_project.py
+pytest test_project.py
 
 ## Known limitations
 ### Jacob Feser
