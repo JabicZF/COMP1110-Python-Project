@@ -62,7 +62,8 @@ The Log Function was originally going to be much more complicated, as I wanted t
 I used no AI for my coding, because I feel like it doesn't help me learn anything unless I do the coding myself. I often looked up answers to specific problems I was having, or references. 
 
 ### Munashe:
-
+For my functions they were just basic calculator so i used mostly strings and f string and math opperations. For the paint calculator i used if and elif so the user can chose between 2 options first area for a single and area for a full room.
+The discount calculator was the most complex function of mine this on i used the for loop that summed the layers of discounts if there is more than one discount.
 
 ### Tadiwanashe Dondo:
 
