@@ -654,4 +654,6 @@ def PrintLog():
     
 if __name__ == "__main__":
     main()
+    # Prevent User from missing the goodbye message, especially in case the Log output is very long.
+    input("Press any button to see Usage Log...")
     PrintLog()
