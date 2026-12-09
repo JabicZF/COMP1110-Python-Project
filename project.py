@@ -349,7 +349,7 @@ def CurrencyConverter():
                 Log(5,"Curr Conv","HELP")
                 return(None,None)
             elif (inputone == "x"):
-                return(inputone,)
+                return(inputone,None)
             else:
                 if (checkcurrency(inputone) == False):
                     print("Please enter a valid ISO Code. \nIf you require a list of ISO codes, type \"help\"")
@@ -638,17 +638,20 @@ def Log(fxnnum, fxnname, calldetails):
     if int(len(new_line)) > longest_line:
         longest_line = len(new_line)
     
+    
+def PrintLog():
+    # Print Log output after program exited
+    print("\n[bold]Usage Log Printout:[/bold]")
 
-main()
-
-# Print Log output after program exited
-print("\n[bold]Usage Log Printout:[/bold]")
-
-## Print as many "-" dashes as the longest line, so the break is always the same length as the longest line
-x=0
-while x < longest_line:
-    print("-", end = '')
-    x = x+1
-print()
-for line in log_text:
-    print(line)
+    ## Print as many "-" dashes as the longest line, so the break is always the same length as the longest line
+    x=0
+    while x < longest_line:
+        print("-", end = '')
+        x = x+1
+    print()
+    for line in log_text:
+        print(line)
+    
+if __name__ == "__main__":
+    main()
+    PrintLog()
