@@ -65,9 +65,10 @@ I used no AI for my coding, because I feel like it doesn't help me learn anythin
 
 
 ### Tadiwanashe Dondo:
+I chose to develop the Loan Interest Calculator, Unit Converter and Electricity Cost Calculator because I wanted to create useful programs that solve everyday problems and make calculations easier, faster and more accurate for users. I chose the Loan Interest Calculator because many people take loans without fully understanding how interest affects the amount they eventually have to repay. This function helps users calculate interest, estimate their repayment period and understand how their monthly payments affect their loan balance. I chose the Unit Converter because people often work with different measurement units in school, business, construction and everyday activities. I wanted to create a simple program that allows users to convert measurements such as kilometers, meters, feet, centimeters and millimeters without having to calculate everything manually. Lastly, I chose the Electricity Cost Calculator because electricity is an important everyday expense, and people need to understand how much they are spending on energy. This function allows users to compare flat and two-tier electricity rates, calculate their estimated costs and identify which pricing plan would save them more money. Overall, I wanted my three functions to be practical, easy to use and relevant to real life situations while also improving my Python programming skills.
 ### Reasons for Choosing My Three Functions
 
-I chose to develop the Loan Interest Calculator, Unit Converter and Electricity Cost Calculator because I wanted to create useful programs that solve everyday problems and make calculations easier, faster and more accurate for users. I chose the Loan Interest Calculator because many people take loans without fully understanding how interest affects the amount they eventually have to repay. This function helps users calculate interest, estimate their repayment period and understand how their monthly payments affect their loan balance. I chose the Unit Converter because people often work with different measurement units in school, business, construction and everyday activities. I wanted to create a simple program that allows users to convert measurements such as kilometers, meters, feet, centimeters and millimeters without having to calculate everything manually. Lastly, I chose the Electricity Cost Calculator because electricity is an important everyday expense, and people need to understand how much they are spending on energy. This function allows users to compare flat and two-tier electricity rates, calculate their estimated costs and identify which pricing plan would save them more money. Overall, I wanted my three functions to be practical, easy to use and relevant to real life situations while also improving my Python programming skills.
+
 
 
 
@@ -90,6 +91,9 @@ Log Function cannot be saved externally by user unless they do it manually.
 ### Munashe
 
 ### Tadiwanashe Dondo
+The calculators only support the specific units, interest calculations and electricity pricing options that have been programmed, meaning they cannot handle every possible situation.
+
+The programs depend on users entering correct information. Incorrect or unexpected inputs may cause errors or produce inaccurate results.
 
 ## Individual contributions
 Jacob Feser - Main() (Menu Function), CurrencyConverter(), and Log(fxnnum, fxnname, calldetails) (including Log Calls in other functions and the PrintLog() Function)
