@@ -38,26 +38,71 @@ This Function will take in three different electricity rates, a two-tiered rate 
 This Function will record all inputs and outputs used in a session, and save them to a text file, so that the results can be more easily stored, used, and tested.
 
 ### test_project.py — what each test checks.
+We are using a non-standard Test Function, that verifies that all our code compiles, and that standard inputs function properly.
+
 ### requirements.txt — which libraries, and why you need them.
+rich - Used to make menu text fancy
+requests - Used for Currency Converter to request API data
+builtins - Used to simulate inputs in test_project.py 
+
 ### data/ — what is in it and where it came from.
+Currency Conversion Data is called from [https://api.frankfurter.dev/v2/]
+- Currency List comes from [https://api.frankfurter.dev/v2/currencies]
+- Currency Rates comes from [https://api.frankfurter.dev/v2/rate/tzs/kes] (TZS and KES are just example currencies)
 
 ## Design decisions
-Why a dictionary here, why a class there, what you tried first and abandoned.
-This is the section I read most closely. Explain your reasoning, not just your
-structure.
+### Jacob Feser:
+In the Main Function, which is actually the Menu, I chose to use a switch-case system to choose an input, for several reasons. First, it was because I was learning about Switch-Cases in another Programming Class at that time (COMP 1130). Secondly, it meant that after calling a function, the user would return to the Menu. I also chose to use the **rich** package specifically while writing this function, because I wanted to be able to underline the Letters that could also be typed to enter a function (i.e. to exit you can type "**0**" or "**X**"). This is a very cool looking addition and I am glad I did it.
+
+The second main design decision I made was to set up ALL functions (except Log, which I will explain) as Void Functions. This was so that All Functions could be self-contained, with their own menu designs, their own inputs, outputs, etc. With no danger of crashing other parts of the program. For me, this was because I was worried that the Currency Converter Function could potentially break disastrously, as I had never used an API Call before, and I was not sure how that work in python. I also thought this might protect against strangely implemented code in ANYONE's section as well, meaning that we would limit our risk as a team of destroying the entire project on accident.
+
+Within the Currency Converter, I chose to use the website I did (api.frankfurter.dev/v2/......) because I found it was a Key-less API, which meant that it was simpler to set up the converter. Then, I chose to do things in several sequential steps rather than in long, complicated single lines of code because I wanted to make sure I could understand what each thing did. It took me several attempts to get the indexes (indices?) right, and produce results like "**Tanzanian Shilling**" rather than offset garbage like " **me":"Tanzanian Shi** ", which was frustrating, but once I got it working, it felt very nice.
+
+The Log Function was originally going to be much more complicated, as I wanted to write all the logged outputs to a File, alongside when they were called (UTC timestamp), so that if you checked **Calculator_Log.txt** you could see the outputs of EVERY TIME the file was run, and the total number of times the file was run. However, I didn't get around to coding that function until last-minute, and settled on simply doing an in-session log & log print-out, which seemed like it still held the vibe of the same idea.
+
+I used no AI for my coding, because I feel like it doesn't help me learn anything unless I do the coding myself. I often looked up answers to specific problems I was having, or references. 
+
+### Munashe:
+
+
+### Tadiwanashe Dondo:
+
 
 ## How to run it
 pip install -r requirements.txt
 python3 project.py
 
 ## How to run the tests
-pytest test_project.py
+run test_project.py
 
 ## Known limitations
-What it does not handle yet. Saying so scores better than staying quiet about it.
+### Jacob Feser
+Several Functions do not validate inputs, they may crash the program. 
+
+If the API Response format changes, the Currency Converter may break.
+
+Log Function cannot be saved externally by user unless they do it manually.
+
+### Munashe
+
+### Tadiwanashe Dondo
 
 ## Individual contributions
-Name — which functions they wrote.
+Jacob Feser - Main() (Menu Function), CurrencyConverter(), and Log(fxnnum, fxnname, calldetails) (including Log Calls in other functions and the PrintLog() Function)
+
+Tadiwanashe Dondo - LoanInterest(),UnitConverter(),ElectricityCost()
+
+Munashe - CarDetails(), Paint(), Discount()
 
 ## Sources
 Any external code, tutorial, or documentation you drew on, and where it is used.
+### Jacob Feser
+[https://www.w3schools.com/python] - General Python Explanations & Documentation 
+[https://rich.readthedocs.io/en/stable/index.html] - How to use the RICH package
+[https://pypi.org/project/requests/] - How to use the REQUESTS package
+[https://api.frankfurter.dev/v2/] - Live Currency Data
+[https://docs.python.org/3/library/builtins.html] - How to use the BUILTINS package
+[https://stackexchange.com/] - Solutions to spefcific Python Questions
+### Munashe
+
+### Tadiwanashe Dondo
