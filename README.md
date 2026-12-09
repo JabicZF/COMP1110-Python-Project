@@ -1,6 +1,5 @@
 # COMP 1110 - Everyday Calculator
 
-#### Video demo: <SpectraVideo URL>
 #### Team: Tadiwanashe Dondo, Munashe Isaac Chapoka, Jacob Feser — COMP 1110, Fall 2026
 #### Repository: <https://github.com/JabicZF/COMP1110-Python-Project>
 
@@ -12,7 +11,7 @@ Many Everyday Problems are difficult to solve without a calculator, and many peo
 A dedicated Calculator, with many options for different Everyday Uses, will allow users to solve their problems and questions simply and easily. An Easy-to-understand UI will also lower the barrier-to-entry
 
 ### I/Os
-The Inputs for this program will all be user-generated, as users will type their selections and queries. The output will be two-fold. First, the user will see a printed response, and then, when they choose to quit the program, a text File (Log File) will be generated, with a list of all inputs, outputs, and calculations performed throughout the session. Every generated Log File will be unique, with a Time Stamp of the session’s start.
+The Inputs for this program will all be user-generated, as users will type their selections and queries. The output will be two-fold. First, the user will see a printed response, and then, when they choose to quit the program, a Log will be generated, with a list of all inputs, outputs, and calculations performed throughout the session. 
 
 
 ## The files
